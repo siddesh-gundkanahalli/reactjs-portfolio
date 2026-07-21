@@ -12,6 +12,22 @@ pipeline {
             }
         }
 
+        stage('Information') {
+
+            steps {
+
+                sh 'echo Build Number: $BUILD_NUMBER'
+
+                sh 'echo Workspace: $WORKSPACE'
+
+                sh 'echo Branch: $BRANCH_NAME'
+
+                sh 'pwd'
+
+            }
+
+        }
+
         stage('Install') {
             steps {
                 sh 'npm install --no-audit --no-fund'
