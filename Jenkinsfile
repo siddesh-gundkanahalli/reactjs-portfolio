@@ -6,11 +6,6 @@ pipeline {
         }
     }
 
-    environment {
-        NODE_ENV = 'production'
-        AUTHOR = "siddesh"
-    }
-
     stages {
         stage('Checkout') {
             steps {
