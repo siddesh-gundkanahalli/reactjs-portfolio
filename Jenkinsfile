@@ -1,9 +1,15 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'node:16-alpine'
+            args  '-u root:root'
+        }
+    }
 
-    // environment {
-    //     NODE_ENV = 'production'
-    // }
+    environment {
+        NODE_ENV = 'production'
+        AUTHOR = "siddesh"
+    }
 
     stages {
         stage('Checkout') {
