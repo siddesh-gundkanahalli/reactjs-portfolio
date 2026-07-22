@@ -1,17 +1,18 @@
 pipeline {
-    agent {
-        docker {
-            image 'node:16-alpine'
-            args  '-u root:root'
-        }
-    }
+    agent any
+    // agent {
+    //     docker {
+    //         image 'node:16-alpine'
+    //         args  '-u root:root'
+    //     }
+    // }
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
+        // stage('Checkout') {
+        //     steps {
+        //         checkout scm
+        //     }
+        // }
 
         stage('Information') {
 
@@ -29,23 +30,23 @@ pipeline {
 
         }
 
-        stage('Install') {
-            steps {
-                sh 'npm install --no-audit --no-fund'
-            }
-        }
+        // stage('Install') {
+        //     steps {
+        //         sh 'npm install --no-audit --no-fund'
+        //     }
+        // }
 
-        stage('Build') {
-            steps {
-                sh 'npm run build'
-            }
-        }
+        // stage('Build') {
+        //     steps {
+        //         sh 'npm run build'
+        //     }
+        // }
 
-        stage('Archive') {
-            steps {
-                archiveArtifacts artifacts: 'build/**', fingerprint: true
-            }
-        }
+        // stage('Archive') {
+        //     steps {
+        //         archiveArtifacts artifacts: 'build/**', fingerprint: true
+        //     }
+        // }
     }
 
     post {
